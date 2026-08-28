@@ -119,6 +119,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -149,6 +151,12 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Local databases and private service credentials
+*.sqlite3
+Notification/Notification.json
+uploads/logs/
+uploads/results/
 
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can

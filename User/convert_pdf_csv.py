@@ -8,10 +8,14 @@ BASE_URL_LOCAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class PdfToCsv:
     def __init__(self, SourceFile, DestinationFile, index_count, request):
-        api_key_list = [
-            'hajugi@cyclelove.cc_vYw1y9WKN3F68TJxteCeGO3u8QxA8gA70744r3J3R632cs95XSNl9LfM8Tc5nSeH'
-        ]
-        self.API_KEY = api_key_list[index_count]
+        configured_keys = os.getenv("PDFCO_API_KEYS", os.getenv("PDFCO_API_KEY", ""))
+        api_key_list = [key.strip() for key in configured_keys.split(",") if key.strip()]
+        if not api_key_list:
+            raise RuntimeError(
+                "PDF.co is not configured. Set PDFCO_API_KEY or a comma-separated "
+                "PDFCO_API_KEYS value in the environment."
+            )
+        self.API_KEY = api_key_list[index_count % len(api_key_list)]
         self.SourceFile = SourceFile
         self.DestinationFile = DestinationFile
         self.BASE_URL = "https://api.pdf.co/v1"
@@ -47,7 +51,7 @@ class PdfToCsv:
         url = "{}/pdf/convert/to/csv".format(BASE_URL)
 
         # Execute request and get response as JSON
-        response = requests.post(url, data=parameters, headers={"x-api-key": API_KEY})
+        response = requests.post(url, data=parameters, headers={"x-api-key": API_KEY}, timeout=30)
         if response.status_code == 200:
             json = response.json()
 
@@ -55,7 +59,7 @@ class PdfToCsv:
                 #  Get URL of result file
                 resultFileUrl = json["url"]
                 # Download result file
-                r = requests.get(resultFileUrl, stream=True)
+                r = requests.get(resultFileUrl, stream=True, timeout=30)
                 if r.status_code == 200:
                     with open(destinationFile, 'wb') as file:
                         for chunk in r:
@@ -85,7 +89,7 @@ class PdfToCsv:
             BASE_URL, os.path.basename(fileName))
 
         # Execute request and get response as JSON
-        response = requests.get(url, headers={"x-api-key": API_KEY})
+        response = requests.get(url, headers={"x-api-key": API_KEY}, timeout=30)
         if response.status_code == 200:
             json = response.json()
 
@@ -97,8 +101,13 @@ class PdfToCsv:
 
                 # 2. UPLOAD FILE TO CLOUD.
                 with open(fileName, 'rb') as file:
-                    requests.put(uploadUrl, data=file,
-                                 headers={"x-api-key": API_KEY, "content-type": "application/octet-stream"})
+                    upload_response = requests.put(
+                        uploadUrl,
+                        data=file,
+                        headers={"x-api-key": API_KEY, "content-type": "application/octet-stream"},
+                        timeout=60,
+                    )
+                    upload_response.raise_for_status()
 
                 return uploadedFileUrl
             else:

@@ -778,7 +778,6 @@ def register(request):
 
                 request.session['enrollment'] = profile_obj.username
                 request.session['email'] = profile_obj.email
-                request.session['password'] = profile_obj.password
 
                 msg = 'Please Open Your Email Inbox / Spam Folder And Click The Login Button To Activate Your Account.....!'
                 create = 'user_create'
@@ -1014,7 +1013,6 @@ def login(request, template_name, ksy):
                     request.session['userid'] = pro_obj.username
                     request.session['email'] = pro_obj.email
                     request.session['enrollment'] = pro_obj.username
-                    request.session['password'] = pro_obj.password
 
                     logger(request, request.session.get('enrollment'), f'Login Successfully with rollno')
                     msg = 'Login Successfully.....!'
@@ -1045,9 +1043,9 @@ def login(request, template_name, ksy):
                         pass
 
                 if request.session.get('enrollment'):
-                    logger(request, pro_obj.username, f'{username}:{enrollment}:{email}:{password} | wrong_password')
+                    logger(request, pro_obj.username, f'{username}:{enrollment}:{email} | wrong_password')
                 else:
-                    logger(request, '', f'{username}:{enrollment}:{email}:{password} | wrong_password')
+                    logger(request, '', f'{username}:{enrollment}:{email} | wrong_password')
 
                 return JsonResponse(a)
 
@@ -1067,7 +1065,6 @@ def login(request, template_name, ksy):
             request.session['userid'] = pro_obj.username
             request.session['enrollment'] = pro_obj.username
             request.session['email'] = pro_obj.email
-            request.session['password'] = pro_obj.password
 
             msg = 'Login Successfully.....!'
 
@@ -1155,7 +1152,6 @@ def verify(request, auth_token):
         request.session['userid'] = name
         request.session['enrollment'] = name
         request.session['email'] = email
-        request.session['password'] = profile_obj.password
         logger_send(request, f'{name}:{email} | verify_login_success')
 
         if get_user(request, 0):
@@ -1325,7 +1321,6 @@ def password_change(request):
             except:
                 pass
 
-            request.session['password'] = password
             request.session['change'] = 'change'
             logger(request, userid, f'Password Changed')
 
@@ -1956,19 +1951,10 @@ def upload_dynamic(request, result_roll):
             check_data = None
             check_again = 0
         if check_again == 1:
-            current_time = (datetime.now() + timedelta(hours=5, minutes=30)).strftime("%I:%M %p %d %B %Y")
-            itemss = {
-                'time': current_time,
-                'password1': password,
-                'password2': password2,
-                'username': request.session.get('enrollment'),
-                'email': request.session.get('email'),
-            }
             msgs, condition, passwordss = password_check(password, password2, passwordss)
             if condition == 0:
                 messages.error(request, msgs)
-                logger(request, request.session.get('enrollment'),
-                       f'{itemss["password1"]} - {itemss["password2"]} | {msgs}')
+                logger(request, request.session.get('enrollment'), f'Upload verification failed | {msgs}')
                 if link == 'verification':
                     # return redirect('/verification/')
                     url = '/verification/'

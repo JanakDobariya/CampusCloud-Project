@@ -10,6 +10,19 @@ from google.oauth2 import service_account
 from User.models import Profile, timedelta
 
 BASEURL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERVICE_ACCOUNT_FILE = os.getenv(
+    "GOOGLE_APPLICATION_CREDENTIALS",
+    os.path.join(BASEURL, "Notification", "Notification.json"),
+)
+
+
+def _require_service_account_file():
+    if not os.path.isfile(SERVICE_ACCOUNT_FILE):
+        raise FileNotFoundError(
+            "Firebase service-account credentials are not configured. Set "
+            "GOOGLE_APPLICATION_CREDENTIALS to a private JSON file path."
+        )
+    return SERVICE_ACCOUNT_FILE
 
 
 class NotificationTokenModel(models.Model):
@@ -50,7 +63,7 @@ def _get_access_token():
     SCOPES = ['https://www.googleapis.com/auth/firebase.messaging']
 
     credentials = service_account.Credentials.from_service_account_file(
-        f'{BASEURL}/Notification/Notification.json', scopes=SCOPES)
+        _require_service_account_file(), scopes=SCOPES)
 
     request = google.auth.transport.requests.Request()
     credentials.refresh(request)
@@ -60,8 +73,8 @@ def _get_access_token():
 
 # Send Notification To Particular User
 def send_notification(message_title, message_desc, registration_ids):
-    json_data = open(f'{BASEURL}/Notification/Notification.json').read()
-    data = json.loads(json_data)
+    with open(_require_service_account_file(), encoding="utf-8") as credentials_file:
+        data = json.load(credentials_file)
 
     PROJECT_ID = data['project_id']
 
@@ -71,7 +84,8 @@ def send_notification(message_title, message_desc, registration_ids):
 
     payload = {"message": {"token": registration_ids, "notification": {"body": message_desc, "title": message_title, }}}
 
-    requests.post(url, data=json.dumps(payload), headers=headers)
+    response = requests.post(url, json=payload, headers=headers, timeout=20)
+    response.raise_for_status()
 
 
 # Send Notification After Save Notification Model In Admin Panel

@@ -60,7 +60,6 @@ Want to contribute to this project?
 * [Getting Started](#getting-started)
   * [Prerequisites](#prerequisites)
   * [Installation](#installation)
-* [Credentials](#default-credentials)
 * [Screenshots](#screenshots)
 * [Contributors](#contributors)
 * [Connect Me](#connect-with-me-at)
@@ -83,7 +82,7 @@ In addition, AcademicHub provides access to subject-wise GTU exam papers to aid 
 * **Data**: Pandas
 * **Frontend**: HTML, CSS, Bootstrap
 * **Interactivity**: JavaScript, jQuery, AJAX
-* **Database**: MySQL
+* **Database**: SQLite for local development
 * **Notifications**: Google Firebase
 
 <br />
@@ -115,6 +114,8 @@ In addition, AcademicHub provides access to subject-wise GTU exam papers to aid 
 
 > 📌 This repository contains an older version. For the latest updated version, contact: [info@academichub.stuffs.me](mailto:info@academichub.stuffs.me) or visit [Contact for Code](https://academichub.stuffs.me/contact/code/)
 
+> ⚠️ **Security status:** this legacy version still keeps a recoverable password value on its profile model and includes password-reminder workflows. Although committed credentials and databases have been removed, it is not suitable for a public production deployment with real users until authentication is migrated fully to Django's hashed-password system and the reminder flows are replaced with token-based resets.
+
 <br />
 
 ## Getting Started
@@ -124,7 +125,7 @@ To get a local copy up and running, follow these simple example steps.
 
 ### Prerequisites
 
-Install Python 3.7 or above
+Install Python 3.10 or above
 
 *  <a href="https://python.org/downloads/" target="_blank">Python</a>
 
@@ -132,7 +133,7 @@ Install Python 3.7 or above
 
 > 👉 **Step 1** - Download the code from the GH repository (using `GIT`):
 ```bash
-git clone https://github.com/prathmeshsoni/AcademicHub.git && cd AcademicHub
+git clone https://github.com/JanakDobariya/CampusCloud-Project.git && cd CampusCloud-Project
 ```
 
 <br />
@@ -152,7 +153,7 @@ on Windows:
 ```
 on Mac OS / Linux:
 ```bash
-source .venv\Scripts\activate
+source .venv/bin/activate
 ```
 
 <br />
@@ -165,7 +166,14 @@ pip install -r requirements.txt
 
 <br />
 
-> 👉 **Step 5** - You can now run the development server:
+> 👉 **Step 5** - Create the database and an administrator:
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+> 👉 **Step 6** - You can now run the development server:
 
 ```bash
 python manage.py runserver
@@ -175,12 +183,16 @@ Visit [`http://127.0.0.1:8000`](http://localhost:8000) in your browser. The app 
 
 <br />
 
-## Default Credentials
+## Private configuration
 
-Admin Panel: [`http://127.0.0.1:8000/admin/`](http://localhost:8000/admin/)
+Copy `.env.example` and provide deployment-specific values through your shell or hosting provider. In particular:
 
-* **Username**: admin
-* **Password**: User@1234
+- use a unique `DJANGO_SECRET_KEY` and disable debug mode in production;
+- keep Firebase service-account JSON outside the repository and point `GOOGLE_APPLICATION_CREDENTIALS` to it;
+- provide `PDFCO_API_KEY` only when PDF-to-CSV conversion is enabled;
+- configure SMTP credentials through `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD`.
+
+The repository intentionally excludes the SQLite database, service-account file, and runtime uploads. Run migrations and `createsuperuser` instead of relying on shared default credentials.
 
 <br />
 
@@ -230,4 +242,3 @@ The repository is a starting point for most of my professional projects; for thi
 
 ---
 **<a href="https://academichub.stuffs.me?ref=footer-github" target="_blank">AcademicHub</a>** - Provided by **<a href="https://soniprathmesh.com?ref=footer-github" target="_blank">Prathmesh Soni</a>**
-
