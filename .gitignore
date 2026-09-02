@@ -152,11 +152,10 @@ dmypy.json
 # Cython debug symbols
 cython_debug/
 
-# Local databases and private service credentials
+# Local databases, private service credentials, and user-uploaded media
 *.sqlite3
 Notification/Notification.json
-uploads/logs/
-uploads/results/
+uploads/
 
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can

@@ -204,41 +204,11 @@ Visit our <a href="https://project.mrsoni.me/academichub/?ref=screenshots-github
 
 ## Contributors
 
-| <img src="https://academichub.stuffs.me/uploads/developer/PrathmeshSoni.png" width="150" height="150"> | <img src="/uploads/developer/manthan.jpg" width="150" height="150"> | <img src="/uploads/developer/janak.png" width="150" height="150"> | <img src="/uploads/developer/parshad.jpeg" width="150" height="150"> | <img src="/uploads/developer/vraj.png" width="150" height="150"> | <img src="/uploads/developer/param.png" width="150" height="150"> |
-|:----------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|:-----------------------------------------------------------------:|:-----------------------------------------------------------------------:|:------------------------------------------------------------------:|:---------------------------------------------------------------------:|
-| [Prathmesh](https://github.com/PrathmeshSoni) | [Manthan](https://github.com/mdakbari) | [Janak](https://github.com/janakDobariya) | [Parshad](https://github.com/parshad-patel) | [Vraj](https://github.com/311vraj) | [Param](https://github.com/ParamShah-Connect) |
+- [Prathmesh Soni](https://github.com/PrathmeshSoni) — original project lead
+- [Manthan Akbari](https://github.com/mdakbari)
+- [Janak Dobariya](https://github.com/JanakDobariya)
+- [Parshad Patel](https://github.com/parshad-patel)
+- [Vraj](https://github.com/311vraj)
+- [Param Shah](https://github.com/ParamShah-Connect)
 
-
-<br />
-<br />
-
-The repository is a starting point for most of my professional projects; for this, I'm using it as a part of my portfolio. Feel free to use it wherever you want. I'll be happy if you provide any feedback, code improvements or suggestions.
-
-<br />
-
-## Connect with me at
-
-<p align='center'>
-  <a href="https://www.linkedin.com/in/PrathmeshSoni/" target="_blank">
-    <img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-</p>
-
-<p align='center'>
-  📫 How to reach me: <a href='mailto:connect.prathmeshsoni@gmail.com'>connect.prathmeshsoni@gmail.com</a>
-</p>
-
-
-## All Set :)
-
-<p style="float:left;" align="left">
-  <a href="#top">Back To Top</a>
-</p>
-
-<p style="text-align:right;" align="right">
-  <a href="https://github.com/PrathmeshSoni/AcademicHub" target="_blank">Back To Repository</a>
-</p>
-
-
----
-**<a href="https://academichub.stuffs.me?ref=footer-github" target="_blank">AcademicHub</a>** - Provided by **<a href="https://soniprathmesh.com?ref=footer-github" target="_blank">Prathmesh Soni</a>**
+Contributor names are retained for attribution. Profile photographs and sample gallery uploads are intentionally excluded from source control; Django stores runtime media under `uploads/`.
